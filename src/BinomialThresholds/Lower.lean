@@ -139,7 +139,7 @@ theorem log_LK_le_psi {K : ℕ} (hK : 1 ≤ K) :
     rw [← ArithmeticFunction.vonMangoldt_sum (n := LK K)]
     refine (Finset.sum_filter_of_ne (fun d _ hne => ?_)).symm
     by_contra hpp
-    exact hne (by rw [ArithmeticFunction.vonMangoldt_apply, if_neg hpp])
+    exact hne (by rw [ArithmeticFunction.vonMangoldt_apply, ite_eq_right hpp])
   have hsub : (LK K).divisors.filter (fun d => IsPrimePow d) ⊆ Finset.Ioc 0 K := by
     intro d hd
     rw [Finset.mem_filter, Nat.mem_divisors] at hd
@@ -152,9 +152,9 @@ theorem log_LK_le_psi {K : ℕ} (hK : 1 ≤ K) :
       (Nat.Prime.pow_dvd_iff_le_factorization hp hLpos.ne').mp hdvd
     have hpmem : p ∈ Nat.primesBelow (K + 1) := by
       by_contra hmem
-      rw [factorization_LK, if_neg hmem] at hjle
+      rw [factorization_LK, ite_eq_right hmem] at hjle
       omega
-    rw [factorization_LK, if_pos hpmem] at hjle
+    rw [factorization_LK, ite_eq_left hpmem] at hjle
     calc p ^ j ≤ p ^ (Nat.log p K) := Nat.pow_le_pow_right hp.pos hjle
       _ ≤ K := Nat.pow_log_le_self p (by omega)
   have hfloor : ⌊(K : ℝ)⌋₊ = K := Nat.floor_natCast K

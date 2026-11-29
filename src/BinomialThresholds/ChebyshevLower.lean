@@ -34,7 +34,7 @@ theorem log_centralBinom_le_psi {n : ℕ} (hn : 0 < n) :
     rw [← ArithmeticFunction.vonMangoldt_sum (n := Nat.centralBinom n)]
     refine (Finset.sum_filter_of_ne (fun d _ hne => ?_)).symm
     by_contra hpp
-    exact hne (by rw [ArithmeticFunction.vonMangoldt_apply, if_neg hpp])
+    exact hne (by rw [ArithmeticFunction.vonMangoldt_apply, ite_eq_right hpp])
   -- (2) every prime-power divisor of C(2n,n) lies in Ioc 0 (2n).
   have hsub : (Nat.centralBinom n).divisors.filter (fun d => IsPrimePow d)
       ⊆ Finset.Ioc 0 (2 * n) := by
